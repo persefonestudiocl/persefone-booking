@@ -1,0 +1,5 @@
+{
+  "name": "PERSEFONE Beauty Booking",
+  "description": "Sistema de reserva de citas para servicios de belleza con notificaciones por correo y reportes mensuales.",
+  "requestFramePermissions": []
+}
