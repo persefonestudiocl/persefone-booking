@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import DatePicker from 'react-datepicker';
 import "react-datepicker/dist/react-datepicker.css";
-import { format, startOfMonth, endOfMonth, isSameMonth } from 'date-fns';
+import { format, isSameMonth } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -51,6 +51,9 @@ const TIME_SLOTS = [
   '09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'
 ];
 
+// URL de tu servidor en Render
+const API_BASE_URL = 'https://persefone-booking.onrender.com';
+
 export default function App() {
   const [view, setView] = useState<'booking' | 'dashboard'>('booking');
   const [step, setStep] = useState(1);
@@ -81,7 +84,8 @@ export default function App() {
     const fetchBookedTimes = async () => {
       try {
         const dateStr = format(formData.date, 'yyyy-MM-dd');
-        const res = await fetch(`/api/appointments/booked?date=${dateStr}`);
+        // Cambiado a la URL de Render
+        const res = await fetch(`${API_BASE_URL}/api/appointments/booked?date=${dateStr}`);
         if (res.ok) {
           const data = await res.json();
           setBookedTimes(data);
@@ -103,7 +107,8 @@ export default function App() {
   const fetchAppointments = async () => {
     try {
       const auth = btoa(`${loginData.username}:${loginData.password}`);
-      const res = await fetch('/api/appointments', {
+      // Cambiado a la URL de Render
+      const res = await fetch(`${API_BASE_URL}/api/appointments`, {
         headers: {
           'Authorization': `Basic ${auth}`
         }
@@ -123,7 +128,8 @@ export default function App() {
     e.preventDefault();
     setLoginError('');
     try {
-      const res = await fetch('/api/login', {
+      // Cambiado a la URL de Render
+      const res = await fetch(`${API_BASE_URL}/api/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(loginData)
@@ -143,7 +149,8 @@ export default function App() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/appointments', {
+      // Cambiado a la URL de Render
+      const res = await fetch(`${API_BASE_URL}/api/appointments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
